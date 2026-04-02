@@ -1,0 +1,690 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Year Pod — Futuristic Audio Pods</title>
+  <meta name="description" content="Year Pod: immersive wireless audio pods. Explore features, interactive 3D demo, reviews, and pre‑order plans."/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            base: '#0A0D14',
+            ink: '#0D1119',
+            glass: 'rgba(255,255,255,.06)',
+            line: 'rgba(255,255,255,.12)',
+            neon: { blue: '#22D3EE', green:'#22C55E', purple:'#8B5CF6' }
+          },
+          boxShadow: {
+            soft: '0 12px 36px rgba(0,0,0,.30)',
+            glow: '0 16px 48px rgba(34,211,238,.28), 0 10px 30px rgba(139,92,246,.22)'
+          },
+          backgroundImage: {
+            mesh: 'radial-gradient(1100px 700px at 10% 10%, rgba(34,211,238,.15), transparent 60%), radial-gradient(900px 600px at 90% 25%, rgba(139,92,246,.12), transparent 60%), radial-gradient(800px 600px at 20% 90%, rgba(34,197,94,.12), transparent 60%)'
+          },
+          keyframes: {
+            fadeUp: { '0%':{opacity:0, transform:'translateY(16px)'}, '100%':{opacity:1, transform:'translateY(0)'} },
+            float: { '0%,100%':{transform:'translateY(0)'}, '50%':{transform:'translateY(-10px)'} },
+            borderMove: { '0%':{backgroundPosition:'0% 50%'}, '100%':{backgroundPosition:'200% 50%'} },
+            ripple: { '0%':{transform:'scale(0)', opacity:.7}, '100%':{transform:'scale(2.2)', opacity:0} },
+            marquee: { '0%':{transform:'translateX(0)'}, '100%':{transform:'translateX(-50%)'} },
+            pulseNum: { '0%,100%':{transform:'scale(1)'}, '50%':{transform:'scale(1.04)'} }
+          },
+          animation: {
+            fadeUp:'fadeUp .8s ease-out both',
+            float:'float 12s ease-in-out infinite',
+            borderMove:'borderMove 2.6s linear infinite',
+            ripple:'ripple .6s ease-out',
+            marquee:'marquee 24s linear infinite',
+            pulseNum:'pulseNum 2.4s ease-in-out infinite'
+          },
+          fontFamily: { sans:['Inter','ui-sans-serif','system-ui'], display:['Outfit','Inter','system-ui'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --bg:#0A0D14; --ink:#0D1119; --text:#E8EDF7; --muted:#A9B2C3; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); }
+    html.light { --bg:#111827; --ink:#0F172A; --text:#E8EDF7; --muted:#B7C0D1; --card:rgba(255,255,255,.08); --line:rgba(255,255,255,.18); }
+    body { background: var(--bg); color: var(--text); font-family: Inter, system-ui; }
+    .glass { background: var(--card); border:1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .muted { color: var(--muted); }
+    .btn { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background-image: linear-gradient(90deg,#22D3EE,#8B5CF6); color:#061018; box-shadow: 0 12px 34px rgba(34,211,238,.25); }
+    .btn-primary:hover { box-shadow: 0 18px 50px rgba(139,92,246,.28); }
+    .btn-outline { border:1px solid #22D3EE; color:#E8EDF7; }
+    .btn-outline:hover { background:#22D3EE; color:#061018; }
+    .reveal { opacity:0; transform: translateY(16px); }
+    .reveal.in { opacity:1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 60px rgba(34,211,238,.18); border-color: rgba(34,211,238,.45); }
+    .border-animated { position: relative; border-radius: 1rem; overflow: hidden; }
+    .border-animated::before{ content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background: linear-gradient(90deg, rgba(34,211,238,.85), rgba(139,92,246,.7), rgba(34,197,94,.7)); background-size:200% 100%; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:borderMove 3s linear infinite; pointer-events:none; }
+    .nav-blur { backdrop-filter: saturate(180%) blur(12px); }
+    .ripple-wrap { position: relative; overflow: hidden; }
+    .img-zoom img { transition: transform .6s ease, filter .6s ease; }
+    .img-zoom:hover img { transform: scale(1.05); filter: saturate(115%); }
+    .cursor { position: fixed; width: 16px; height: 16px; border-radius:999px; background: radial-gradient(circle at 30% 30%, rgba(34,211,238,.9), rgba(139,92,246,.7)); mix-blend-mode: screen; transform: translate(-50%,-50%); pointer-events:none; z-index:60; opacity:.75; transition: width .2s, height .2s, opacity .2s; }
+    .cursor.big { width: 36px; height: 36px; opacity:.95; }
+    .marquee { display:flex; width:200%; }
+    .marquee:hover { animation-play-state: paused; }
+    .accordion-content { height: 0; overflow: hidden; transition: height .35s ease; }
+    @media (hover:none) and (pointer:coarse){ .cursor{ display:none; } }
+  </style>
+</head>
+<body>
+  <!-- BG mesh + glows -->
+  <div class="fixed inset-0 -z-10 bg-mesh"></div>
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute -top-24 -left-16 w-[36vmax] h-[36vmax] rounded-full bg-cyan-400/20 blur-3xl animate-float"></div>
+    <div class="absolute bottom-0 right-10 w-[30vmax] h-[30vmax] rounded-full bg-violet-500/20 blur-3xl animate-float" style="animation-delay:-6s"></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor" class="cursor"></div>
+
+  <!-- Navbar -->
+  <header id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mt-3 flex items-center justify-between rounded-2xl glass nav-blur px-4 py-3">
+        <a href="#home" class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-full grid place-items-center bg-white/5 border border-white/20">
+            <span class="font-extrabold text-cyan-300">YP</span>
+          </div>
+          <span class="font-display font-semibold tracking-wide">Year Pod</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#about" class="hover:text-cyan-300">About</a>
+          <a href="#viewer" class="hover:text-cyan-300">3D Demo</a>
+          <a href="#collection" class="hover:text-cyan-300">Collection</a>
+          <a href="#specs" class="hover:text-cyan-300">Specs</a>
+          <a href="#reviews" class="hover:text-cyan-300">Reviews</a>
+          <a href="#preorder" class="hover:text-cyan-300">Pre‑Order</a>
+          <a href="#cta" class="hover:text-cyan-300">Subscribe</a>
+          <button id="themeToggle" class="px-3 py-2 rounded-lg border btn-outline">🌙</button>
+          <a href="#preorder" class="ml-1 rounded-xl px-4 py-2 btn btn-primary font-bold">Reserve</a>
+        </div>
+        <div class="md:hidden flex items-center gap-2">
+          <button id="themeToggleM" class="px-3 py-2 rounded-lg border btn-outline">🌙</button>
+          <button id="menuBtn" class="rounded-xl border border-white/20 px-3 py-2">☰</button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="hidden md:hidden py-3">
+        <div class="glass rounded-2xl border border-white/15 p-3 grid gap-2">
+          <a href="#about" class="rounded-lg px-3 py-2 hover:bg-white/5">About</a>
+          <a href="#viewer" class="rounded-lg px-3 py-2 hover:bg-white/5">3D Demo</a>
+          <a href="#collection" class="rounded-lg px-3 py-2 hover:bg-white/5">Collection</a>
+          <a href="#specs" class="rounded-lg px-3 py-2 hover:bg-white/5">Specs</a>
+          <a href="#reviews" class="rounded-lg px-3 py-2 hover:bg-white/5">Reviews</a>
+          <a href="#preorder" class="rounded-lg px-3 py-2 hover:bg-white/5">Pre‑Order</a>
+          <a href="#cta" class="rounded-lg px-4 py-2 text-center btn btn-primary font-bold">Subscribe</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" class="pt-28">
+    <!-- 1) HERO -->
+    <section class="relative">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 items-center py-12 md:py-20">
+          <div class="reveal">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm">
+              <span class="h-2 w-2 rounded-full bg-neon-blue animate-pulse"></span> Next‑gen wireless audio • ANC • Spatial sound
+            </span>
+            <h1 id="heroTitle" class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold leading-[1.05]">
+              Year Pod — Nova Blue
+            </h1>
+            <p id="heroTag" class="mt-4 text-base sm:text-lg muted max-w-xl">Ultra‑low latency, studio‑grade clarity, and day‑long comfort.</p>
+            <div class="mt-6 flex items-center gap-3">
+              <a href="#preorder" class="ripple-wrap rounded-xl px-5 py-3 btn btn-primary">Pre‑Order</a>
+              <a href="#about" class="rounded-xl px-5 py-3 btn btn-outline">Learn More</a>
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="relative rounded-3xl overflow-hidden glass border shadow-soft card-hover img-zoom">
+              <img id="heroImg" loading="lazy" src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=1600&auto=format&fit=crop" class="w-full h-[320px] sm:h-[460px] object-cover" alt="Year Pod Hero">
+              <div class="absolute inset-0 bg-gradient-to-tr from-cyan-400/15 via-violet-500/10 to-transparent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute right-16 top-10 h-24 w-24 rounded-full bg-cyan-400/30 blur-2xl animate-float"></div>
+        <div class="absolute left-12 bottom-10 h-24 w-24 rounded-full bg-violet-500/30 blur-2xl animate-float" style="animation-delay:-4s"></div>
+      </div>
+    </section>
+
+    <!-- 2) ABOUT -->
+    <section id="about" class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <div class="rounded-3xl overflow-hidden glass border card-hover">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1593359677879-6d7763d4a90b?q=80&w=1600&auto=format&fit=crop" class="w-full h-80 object-cover" alt="Year Pod Brand">
+          </div>
+        </div>
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Sound, Reimagined</h2>
+          <p class="muted mt-3">Year Pod merges precision engineering and elegant design. Our mission: build beautifully simple products that sound incredible and fit seamlessly into your life.</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-4">
+            <div class="glass border rounded-2xl p-4">
+              <div class="text-2xl">🔇</div>
+              <div class="font-semibold mt-1">Adaptive ANC</div>
+              <div class="muted text-sm">Smart noise cancelling tuned to your surroundings.</div>
+            </div>
+            <div class="glass border rounded-2xl p-4">
+              <div class="text-2xl">🔋</div>
+              <div class="font-semibold mt-1">48‑Hour Battery</div>
+              <div class="muted text-sm">Fast charge case with USB‑C & Qi support.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) 3D VIEWER / DEMO -->
+    <section id="viewer" class="py-12 md:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Interactive 3D Demo</h2>
+          <p class="muted mt-1">Drag to rotate • Scroll to zoom • Switch colors</p>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-3 gap-6 items-start">
+          <div class="lg:col-span-2 glass border rounded-3xl p-4 shadow-soft">
+            <div id="viewerWrap" class="relative overflow-hidden rounded-2xl bg-[var(--ink)] border border-white/10 min-h-[380px] md:min-h-[460px] grid place-items-center select-none">
+              <img id="viewImg" src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=1600&auto=format&fit=crop" class="max-h-[70vh] w-auto object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,.6)]" alt="Year Pod 3D">
+              <div id="viewShadow" class="absolute bottom-8 left-1/2 -translate-x-1/2 w-1/2 h-4 rounded-full blur-2xl bg-black/40"></div>
+              <div class="absolute top-3 right-3 glass border rounded-xl px-3 py-1 text-xs">Zoom: <span id="zoomVal">100</span>%</div>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-2 rounded-lg border btn-outline" id="viewPrev">⟵ View</button>
+                <button class="px-3 py-2 rounded-lg border btn-outline" id="viewNext">View ⟶</button>
+              </div>
+              <input id="zoomRange" type="range" min="80" max="160" value="100" class="w-44 accent-cyan-300">
+            </div>
+          </div>
+
+          <div class="glass border rounded-3xl p-5">
+            <div class="font-semibold">Colors</div>
+            <div class="mt-3 flex items-center gap-2">
+              <button class="variant h-9 w-9 rounded-full border-2 border-white/20 bg-cyan-400/80" data-v="blue" title="Nova Blue"></button>
+              <button class="variant h-9 w-9 rounded-full border-2 border-white/20 bg-white/90" data-v="white" title="Arctic White"></button>
+              <button class="variant h-9 w-9 rounded-full border-2 border-white/20 bg-violet-500/80" data-v="purple" title="Pulse Purple"></button>
+            </div>
+            <div class="mt-6 text-sm space-y-1">
+              <div class="flex items-center justify-between"><span class="muted">Weight</span><span>4.8 g / bud</span></div>
+              <div class="flex items-center justify-between"><span class="muted">Driver</span><span>11 mm dynamic</span></div>
+              <div class="flex items-center justify-between"><span class="muted">Latency</span><span>48 ms (game mode)</span></div>
+              <div class="flex items-center justify-between"><span class="muted">Codec</span><span>AAC / LC3</span></div>
+            </div>
+            <a href="#preorder" class="mt-6 inline-block w-full text-center rounded-xl px-4 py-3 btn btn-primary font-bold">Pre‑Order from $129</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) COLLECTION -->
+    <section id="collection" class="py-12 md:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Featured Collection</h2>
+          <p class="muted mt-1">Tap to open in 3D viewer</p>
+        </div>
+        <div id="grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5) SPECS -->
+    <section id="specs" class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Specifications</h2>
+          <p class="muted mt-1">Premium materials. Thoughtful details.</p>
+        </div>
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass border rounded-2xl p-6 card-hover reveal text-center">
+            <div class="text-3xl">🎧</div><div class="font-semibold mt-2">Material</div><p class="muted text-sm mt-1">Aero‑polymer shell, sweat proof IPX5</p>
+          </div>
+          <div class="glass border rounded-2xl p-6 card-hover reveal text-center">
+            <div class="text-3xl">⚡</div><div class="font-semibold mt-2">Battery</div><p class="muted text-sm mt-1">48 hrs total with fast charge case</p>
+          </div>
+          <div class="glass border rounded-2xl p-6 card-hover reveal text-center">
+            <div class="text-3xl">📏</div><div class="font-semibold mt-2">Dimensions</div><p class="muted text-sm mt-1">Case 60×45×22 mm • Bud 23×16×18 mm</p>
+          </div>
+          <div class="glass border rounded-2xl p-6 card-hover reveal text-center">
+            <div class="text-3xl">🔊</div><div class="font-semibold mt-2">Audio</div><p class="muted text-sm mt-1">Hybrid ANC • Spatial & Transparency</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) REVIEWS -->
+    <section id="reviews" class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Customer Reviews</h2>
+          <p class="muted mt-1">Saved locally on your device.</p>
+        </div>
+
+        <form id="revForm" class="mt-6 glass border rounded-2xl p-6 shadow-soft reveal">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="relative">
+              <input id="rName" required class="peer w-full rounded-xl bg-white/5 border border-white/15 px-4 pt-6 pb-2 outline-none focus:ring-2 focus:ring-cyan-400/30" placeholder=" " />
+              <label class="pointer-events-none absolute left-4 top-2 text-xs text-white/70 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs">Name</label>
+            </div>
+            <div class="sm:col-span-2">
+              <div class="mb-1 text-sm">Rating</div>
+              <div id="stars" class="flex items-center gap-1 text-2xl">
+                <button type="button" class="star" data-v="1">☆</button>
+                <button type="button" class="star" data-v="2">☆</button>
+                <button type="button" class="star" data-v="3">☆</button>
+                <button type="button" class="star" data-v="4">☆</button>
+                <button type="button" class="star" data-v="5">☆</button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4">
+            <textarea id="rMsg" rows="3" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-400/30" placeholder="Your review"></textarea>
+          </div>
+          <button class="ripple-wrap mt-4 rounded-xl px-5 py-3 btn btn-primary">Submit Review</button>
+          <p id="revNote" class="mt-2 text-sm muted hidden">Thanks! Saved locally.</p>
+        </form>
+        <div id="revList" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 7) PRE‑ORDER / SUBSCRIPTION -->
+    <section id="preorder" class="py-12 md:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Pre‑Order & Plans</h2>
+          <p class="muted mt-2">Reserve your Year Pod or choose a subscription plan.</p>
+          <div class="mt-4 glass border rounded-2xl p-4">
+            <div>Pre‑orders (local): <span id="preCount" class="font-bold text-cyan-300 animate-pulseNum">0</span></div>
+            <div class="mt-1 text-sm muted">Counter saved on this device</div>
+          </div>
+          <div class="mt-6 grid sm:grid-cols-3 gap-4">
+            <div class="glass border rounded-2xl p-4 text-center card-hover">
+              <div class="font-semibold">Basic</div><div class="text-cyan-300 font-bold mt-1">$5/mo</div><div class="text-xs muted mt-1">Warranty • Support</div>
+            </div>
+            <div class="glass border rounded-2xl p-4 text-center card-hover">
+              <div class="font-semibold">Plus</div><div class="text-cyan-300 font-bold mt-1">$9/mo</div><div class="text-xs muted mt-1">Swap & Tune</div>
+            </div>
+            <div class="glass border rounded-2xl p-4 text-center card-hover">
+              <div class="font-semibold">Pro</div><div class="text-cyan-300 font-bold mt-1">$15/mo</div><div class="text-xs muted mt-1">Loss Protection</div>
+            </div>
+          </div>
+        </div>
+        <form id="poForm" class="glass border rounded-2xl p-6 shadow-soft reveal">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="relative">
+              <input id="poName" required class="peer w-full rounded-xl bg-white/5 border border-white/15 px-4 pt-6 pb-2 outline-none focus:ring-2 focus:ring-violet-400/30" placeholder=" " />
+              <label class="pointer-events-none absolute left-4 top-2 text-xs text-white/70 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs">Name</label>
+            </div>
+            <div class="relative">
+              <input type="email" id="poEmail" required class="peer w-full rounded-xl bg-white/5 border border-white/15 px-4 pt-6 pb-2 outline-none focus:ring-2 focus:ring-violet-400/30" placeholder=" " />
+              <label class="pointer-events-none absolute left-4 top-2 text-xs text-white/70 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs">Email</label>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 mt-4">
+            <div class="relative">
+              <select id="poPlan" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 outline-none focus:ring-2 focus:ring-violet-400/30"><option>Device Only</option><option>Device + Plus</option><option>Device + Pro</option></select>
+            </div>
+            <div class="relative">
+              <select id="poColor" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 outline-none focus:ring-2 focus:ring-violet-400/30"><option>Nova Blue</option><option>Arctic White</option><option>Pulse Purple</option></select>
+            </div>
+            <div class="relative">
+              <input type="number" id="poQty" min="1" value="1" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 outline-none focus:ring-2 focus:ring-violet-400/30" />
+            </div>
+          </div>
+          <button id="poBtn" class="ripple-wrap mt-5 w-full rounded-xl px-5 py-3 btn btn-primary font-bold">Place Pre‑Order</button>
+          <p id="poNote" class="mt-2 text-sm muted hidden">Thanks! Pre‑order saved locally.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 8) ANIMATED SHOWCASE -->
+    <section class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal">
+        <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Slide Showcase</h2>
+        <p class="muted mt-1">Hover to pause • Click to view</p>
+      </div>
+      <div class="mt-6 overflow-hidden">
+        <div class="marquee animate-marquee">
+          <div class="flex gap-6 px-6">
+            <!-- Set A -->
+            <div class="w-72 glass border rounded-2xl overflow-hidden card-hover img-zoom cursor-pointer slider-item" data-v="blue">
+              <img src="https://images.unsplash.com/photo-1593359677879-6d7763d4a90b?q=80&w=1200&auto=format&fit=crop" class="h-44 w-full object-cover" alt="Nova Blue">
+              <div class="p-3 flex items-center justify-between"><span>Nova Blue</span><span class="text-cyan-300">$129</span></div>
+            </div>
+            <div class="w-72 glass border rounded-2xl overflow-hidden card-hover img-zoom cursor-pointer slider-item" data-v="white">
+              <img src="https://images.unsplash.com/photo-1585085740026-2f9b06d4fe26?q=80&w=1200&auto=format&fit=crop" class="h-44 w-full object-cover" alt="Arctic White">
+              <div class="p-3 flex items-center justify-between"><span>Arctic White</span><span class="text-cyan-300">$129</span></div>
+            </div>
+            <div class="w-72 glass border rounded-2xl overflow-hidden card-hover img-zoom cursor-pointer slider-item" data-v="purple">
+              <img src="https://images.unsplash.com/photo-1618826411640-d6df44a05a3b?q=80&w=1200&auto=format&fit=crop" class="h-44 w-full object-cover" alt="Pulse Purple">
+              <div class="p-3 flex items-center justify-between"><span>Pulse Purple</span><span class="text-cyan-300">$129</span></div>
+            </div>
+            <!-- Set B duplicate -->
+            <div class="w-72 glass border rounded-2xl overflow-hidden card-hover img-zoom cursor-pointer slider-item" data-v="blue">
+              <img src="https://images.unsplash.com/photo-1593359677879-6d7763d4a90b?q=80&w=1200&auto=format&fit=crop" class="h-44 w-full object-cover" alt="Nova Blue">
+              <div class="p-3 flex items-center justify-between"><span>Nova Blue</span><span class="text-cyan-300">$129</span></div>
+            </div>
+            <div class="w-72 glass border rounded-2xl overflow-hidden card-hover img-zoom cursor-pointer slider-item" data-v="white">
+              <img src="https://images.unsplash.com/photo-1585085740026-2f9b06d4fe26?q=80&w=1200&auto=format&fit=crop" class="h-44 w-full object-cover" alt="Arctic White">
+              <div class="p-3 flex items-center justify-between"><span>Arctic White</span><span class="text-cyan-300">$129</span></div>
+            </div>
+            <div class="w-72 glass border rounded-2xl overflow-hidden card-hover img-zoom cursor-pointer slider-item" data-v="purple">
+              <img src="https://images.unsplash.com/photo-1618826411640-d6df44a05a3b?q=80&w=1200&auto=format&fit=crop" class="h-44 w-full object-cover" alt="Pulse Purple">
+              <div class="p-3 flex items-center justify-between"><span>Pulse Purple</span><span class="text-cyan-300">$129</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9) LIMITED EDITION / COUNTDOWN -->
+    <section class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 glass border rounded-2xl p-6">
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+          <div class="reveal">
+            <h3 class="text-2xl font-display font-extrabold">Limited Edition Launch</h3>
+            <p class="muted mt-1">Reserve the Midnight Holo variant before it sells out.</p>
+            <a href="#preorder" class="mt-4 inline-flex rounded-xl px-5 py-3 btn btn-primary">Reserve Now</a>
+          </div>
+          <div class="reveal">
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <div class="glass border rounded-xl p-3">
+                <div id="cdD" class="text-3xl font-extrabold text-cyan-300">00</div><div class="text-xs muted">Days</div>
+              </div>
+              <div class="glass border rounded-xl p-3">
+                <div id="cdH" class="text-3xl font-extrabold text-cyan-300">00</div><div class="text-xs muted">Hours</div>
+              </div>
+              <div class="glass border rounded-xl p-3">
+                <div id="cdM" class="text-3xl font-extrabold text-cyan-300">00</div><div class="text-xs muted">Min</div>
+              </div>
+              <div class="glass border rounded-xl p-3">
+                <div id="cdS" class="text-3xl font-extrabold text-cyan-300">00</div><div class="text-xs muted">Sec</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h3 class="text-2xl font-display font-extrabold reveal">As featured in</h3>
+        <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div class="glass border rounded-xl p-4 text-center card-hover reveal">TechDaily</div>
+          <div class="glass border rounded-xl p-4 text-center card-hover reveal">SoundMag</div>
+          <div class="glass border rounded-xl p-4 text-center card-hover reveal">FutureLab</div>
+          <div class="glass border rounded-xl p-4 text-center card-hover reveal">GadgetPro</div>
+          <div class="glass border rounded-xl p-4 text-center card-hover reveal">AudioHub</div>
+          <div class="glass border rounded-xl p-4 text-center card-hover reveal">NeoTimes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal">
+        <h3 class="text-2xl font-display font-extrabold">Compare Models</h3>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6 grid md:grid-cols-3 gap-6">
+        <div class="glass border rounded-2xl p-6 card-hover reveal">
+          <div class="font-semibold">Year Pod Original</div>
+          <ul class="mt-2 text-sm space-y-1"><li>• 8 mm drivers</li><li>• 24 hr battery</li><li>• Passive isolation</li></ul>
+        </div>
+        <div class="glass border rounded-2xl p-6 card-hover reveal">
+          <div class="font-semibold">Year Pod S</div>
+          <ul class="mt-2 text-sm space-y-1"><li>• 10 mm drivers</li><li>• 36 hr battery</li><li>• Basic ANC</li></ul>
+        </div>
+        <div class="border-animated glass rounded-2xl p-6 reveal">
+          <div class="font-semibold">Year Pod Pro</div>
+          <ul class="mt-2 text-sm space-y-1"><li>• 11 mm drivers</li><li>• 48 hr battery</li><li>• Adaptive ANC + Spatial</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-12 md:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 reveal">
+        <h3 class="text-2xl font-display font-extrabold">FAQ</h3>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6 space-y-3">
+        <div class="glass border rounded-2xl p-4">
+          <button class="w-full text-left flex items-center justify-between faq-btn"><span>Does Year Pod support wireless charging?</span><span>+</span></button>
+          <div class="accordion-content"><div class="pt-3 text-sm muted">Yes, the case supports Qi and USB‑C fast charging.</div></div>
+        </div>
+        <div class="glass border rounded-2xl p-4">
+          <button class="w-full text-left flex items-center justify-between faq-btn"><span>Is there a gaming low‑latency mode?</span><span>+</span></button>
+          <div class="accordion-content"><div class="pt-3 text-sm muted">A 48 ms low‑latency mode is available via touch gesture.</div></div>
+        </div>
+        <div class="glass border rounded-2xl p-4">
+          <button class="w-full text-left flex items-center justify-between faq-btn"><span>Can I pair to multiple devices?</span><span>+</span></button>
+          <div class="accordion-content"><div class="pt-3 text-sm muted">Yes, multipoint lets you switch between phone and laptop.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10) CTA -->
+    <section id="cta" class="py-12 md:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-center">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold">Get Launch Updates</h2>
+          <p class="muted mt-2">Join for early access, limited drops, and exclusive colors.</p>
+          <div class="mt-4 flex flex-col sm:flex-row gap-3">
+            <input id="subEmail" type="email" placeholder="you@example.com" class="w-full sm:w-auto flex-1 rounded-xl bg-white/5 border border-white/15 px-4 py-3 outline-none focus:ring-2 focus:ring-violet-400/30">
+            <button id="subBtn" class="ripple-wrap rounded-xl px-5 py-3 btn btn-primary font-bold">Notify Me</button>
+          </div>
+          <div class="mt-3 text-sm muted">Subscribers (local): <span id="subCount" class="font-semibold text-cyan-300">0</span></div>
+        </div>
+        <div class="reveal glass border rounded-2xl p-6">
+          <div class="font-semibold">Perks</div>
+          <ul class="mt-2 text-sm space-y-2">
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-cyan-300"></span> 10% off first order</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-cyan-300"></span> Priority shipping</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-cyan-300"></span> Limited color access</li>
+          </ul>
+          <a href="#viewer" class="mt-5 inline-block rounded-xl px-4 py-2 btn btn-outline">Try the 3D Demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-sm muted">© <span id="year"></span> Year Pod. All rights reserved.</div>
+        <div class="flex items-center gap-3">
+          <a href="#" class="h-9 w-9 rounded-full grid place-items-center glass border card-hover">IG</a>
+          <a href="#" class="h-9 w-9 rounded-full grid place-items-center glass border card-hover">X</a>
+          <a href="#" class="h-9 w-9 rounded-full grid place-items-center glass border card-hover">YT</a>
+        </div>
+        <div class="text-sm muted flex items-center gap-3">
+          <a href="#about" class="hover:text-cyan-300">About</a>
+          <a href="#collection" class="hover:text-cyan-300">Collection</a>
+          <a href="#preorder" class="hover:text-cyan-300">Pre‑Order</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Helpers
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Theme
+    const html = document.documentElement;
+    const themeBtns = ['#themeToggle','#themeToggleM'].map(id => $(id));
+    const setTheme = (m)=>{ m==='light'?html.classList.add('light'):html.classList.remove('light'); localStorage.setItem('yp_theme', m); themeBtns.forEach(b=> b && (b.textContent = m==='light'?'🌙':'☀️')); };
+    setTheme(localStorage.getItem('yp_theme') || 'dark');
+    themeBtns.forEach(b => b && b.addEventListener('click', ()=> setTheme(html.classList.contains('light')?'dark':'light')));
+
+    // Menu + sticky nav
+    $('#menuBtn')?.addEventListener('click', ()=> $('#mobileMenu').classList.toggle('hidden'));
+    $$('#mobileMenu a').forEach(a => a.addEventListener('click', ()=> $('#mobileMenu').classList.add('hidden')));
+    const nav = $('#nav'); let lastY = 0;
+    addEventListener('scroll', ()=> {
+      const y = scrollY;
+      nav.style.transform = y > lastY && y > 80 ? 'translateY(-100%)' : 'translateY(0)';
+      nav.style.boxShadow = y > 10 ? '0 12px 34px rgba(0,0,0,.35)' : 'none';
+      lastY = y;
+    }, { passive:true });
+
+    // Reveal
+    const io = new IntersectionObserver((ents)=> ents.forEach(e=> { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.18 });
+    $$('.reveal').forEach(el => io.observe(el));
+
+    // Ripple
+    function ripple(e){ const btn=e.currentTarget, r=btn.getBoundingClientRect(); const s=document.createElement('span'); const size=Math.max(r.width,r.height); Object.assign(s.style,{position:'absolute',left:(e.clientX-r.left-size/2)+'px',top:(e.clientY-r.top-size/2)+'px',width:size+'px',height:size+'px',borderRadius:'9999px',background:'rgba(255,255,255,.7)',pointerEvents:'none',animation:'ripple .6s ease-out'}); btn.appendChild(s); setTimeout(()=> s.remove(), 600); }
+    $$('.ripple-wrap').forEach(b=> b.addEventListener('click', ripple));
+
+    // Cursor magnet
+    const cursor = $('#cursor'); let mx=0,my=0,cx=0,cy=0;
+    addEventListener('mousemove', e=> { mx=e.clientX; my=e.clientY; }, {passive:true});
+    (function tick(){ cx+=(mx-cx)*0.18; cy+=(my-cy)*0.18; cursor.style.transform=`translate(${cx}px, ${cy}px)`; requestAnimationFrame(tick); })();
+    $$('.card-hover, a, button').forEach(el=>{ el.addEventListener('mouseenter', ()=> cursor.classList.add('big')); el.addEventListener('mouseleave', ()=> cursor.classList.remove('big')); });
+
+    // HERO carousel (auto + scroll)
+    const HERO = [
+      { name:'Nova Blue', tag:'Ultra‑low latency, spatial audio.', img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=1600&auto=format&fit=crop' },
+      { name:'Arctic White', tag:'Feather fit with adaptive ANC.', img:'https://images.unsplash.com/photo-1585085740026-2f9b06d4fe26?q=80&w=1600&auto=format&fit=crop' },
+      { name:'Pulse Purple', tag:'Bold design with studio clarity.', img:'https://images.unsplash.com/photo-1618826411640-d6df44a05a3b?q=80&w=1600&auto=format&fit=crop' }
+    ];
+    let hIdx = 0; function setHero(i){ hIdx = (i+HERO.length)%HERO.length; $('#heroTitle').textContent = `Year Pod — ${HERO[hIdx].name}`; $('#heroTag').textContent = HERO[hIdx].tag; const img=$('#heroImg'); img.style.opacity=0; setTimeout(()=>{ img.src=HERO[hIdx].img; img.onload=()=> img.style.opacity=1; },180); }
+    setHero(0); setInterval(()=> setHero(hIdx+1), 5200);
+    let lastSnap = 0; addEventListener('scroll', ()=> { const s = Math.floor(scrollY / 1000); if (s !== lastSnap) { setHero(hIdx+1); lastSnap = s; } }, { passive:true });
+
+    // 3D DEMO (image-based angles)
+    const VIEWS = {
+      blue: [
+        'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=1600&auto=format&fit=crop',  // front
+        'https://images.unsplash.com/photo-1593359677879-6d7763d4a90b?q=80&w=1600&auto=format&fit=crop',  // left
+        'https://images.unsplash.com/photo-1581276879432-15a43f1f975f?q=80&w=1600&auto=format&fit=crop',  // back
+        'https://images.unsplash.com/photo-1590658268416-64a44231f4a3?q=80&w=1600&auto=format&fit=crop',  // right
+        'https://images.unsplash.com/photo-1590658268611-94d1d6400ed1?q=80&w=1600&auto=format&fit=crop'   // top (similar)
+      ],
+      white: [
+        'https://images.unsplash.com/photo-1585085740026-2f9b06d4fe26?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1585157605856-1f7a196ee83f?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=1600&auto=format&fit=crop'
+      ],
+      purple: [
+        'https://images.unsplash.com/photo-1618826411640-d6df44a05a3b?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1618826411640-d6df44a05a3b?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1585085740026-2f9b06d4fe26?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1593359677879-6d7763d4a90b?q=80&w=1600&auto=format&fit=crop'
+      ]
+    };
+    let variant='blue', viewIndex=0, zoom=100;
+    const viewImg = $('#viewImg'), zoomRange = $('#zoomRange'), zoomVal = $('#zoomVal');
+    function setView(i){ viewIndex=(i+5)%5; viewImg.style.opacity=.2; setTimeout(()=>{ viewImg.src=VIEWS[variant][viewIndex]; viewImg.onload=()=> viewImg.style.opacity=1; },120); }
+    function setVariant(v){ variant=v; setView(0); }
+    setVariant('blue');
+    $('#viewPrev').addEventListener('click', ()=> setView(viewIndex-1));
+    $('#viewNext').addEventListener('click', ()=> setView(viewIndex+1));
+    $$('.variant').forEach(b => b.addEventListener('click', ()=> setVariant(b.dataset.v)));
+    zoomRange.addEventListener('input', ()=> { zoom=+zoomRange.value; viewImg.style.transform=`scale(${zoom/100})`; zoomVal.textContent=zoom; });
+    $('#viewerWrap').addEventListener('wheel', (e)=> { e.preventDefault(); zoom = Math.max(80, Math.min(160, zoom + (e.deltaY>0?-4:4))); zoomRange.value=zoom; viewImg.style.transform=`scale(${zoom/100})`; zoomVal.textContent=zoom; }, { passive:false });
+    (function dragRotate(){ const box=$('#viewerWrap'); let sx=0,down=false; box.addEventListener('mousedown',e=>{down=true;sx=e.clientX}); addEventListener('mouseup',()=>down=false); box.addEventListener('mousemove',e=>{ if(!down)return; const dx=e.clientX-sx; if(Math.abs(dx)>25){ setView(viewIndex+(dx>0?-1:1)); sx=e.clientX; } }); box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true}); box.addEventListener('touchmove',e=>{const dx=e.touches[0].clientX-sx;if(Math.abs(dx)>25){setView(viewIndex+(dx>0?-1:1)); sx=e.touches[0].clientX;}},{passive:true}); })();
+
+    // Collection
+    const COLLECTION = [
+      { name:'Nova Blue', v:'blue', price:129, img:HERO[0].img },
+      { name:'Arctic White', v:'white', price:129, img:HERO[1].img },
+      { name:'Pulse Purple', v:'purple', price:129, img:HERO[2].img }
+    ];
+    const grid = $('#grid');
+    COLLECTION.forEach(item => {
+      grid.insertAdjacentHTML('beforeend', `
+        <article class="border-animated glass rounded-2xl overflow-hidden card-hover img-zoom cursor-pointer" data-v="${item.v}">
+          <div class="relative">
+            <img src="${item.img}" alt="${item.name}" class="w-full h-56 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 hover:opacity-100 transition"></div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between">
+              <div class="font-semibold">${item.name}</div>
+              <div class="text-cyan-300 font-bold">$${item.price}</div>
+            </div>
+            <p class="muted text-sm mt-1">Tap to open in 3D viewer</p>
+          </div>
+        </article>
+      `);
+    });
+    $$('#grid article').forEach(card => card.addEventListener('click', ()=> { setVariant(card.dataset.v); location.hash='#viewer'; }));
+
+    // Reviews (LocalStorage)
+    const LS_REV='yp_reviews_v1'; const revList=$('#revList'), revForm=$('#revForm'), revNote=$('#revNote'), starBox=$('#stars'); let rating=0;
+    function stars(n){ return '★'.repeat(n)+'☆'.repeat(5-n); }
+    function getRevs(){ try{ return JSON.parse(localStorage.getItem(LS_REV))||[] }catch{return []} }
+    function setRevs(a){ localStorage.setItem(LS_REV, JSON.stringify(a)); }
+    function renderRevs(){ const arr=getRevs().slice().reverse(); revList.innerHTML=arr.map(r=>`
+      <article class="glass border rounded-2xl p-5 shadow-soft reveal">
+        <div class="flex items-center justify-between"><div class="font-semibold">${r.name}</div><div class="text-cyan-300">${stars(r.rating)}</div></div>
+        <p class="muted text-sm mt-2">${r.msg||''}</p>
+        <div class="text-xs muted mt-2">${new Date(r.date).toLocaleDateString()}</div>
+      </article>
+    `).join(''); $$('#revList .reveal').forEach(el=> io.observe(el)); }
+    starBox.querySelectorAll('.star').forEach(s=>{ s.addEventListener('mouseenter',()=>{ const v=+s.dataset.v; starBox.querySelectorAll('.star').forEach(t=> t.textContent = +t.dataset.v<=v?'★':'☆'); }); s.addEventListener('click',()=> rating=+s.dataset.v); });
+    starBox.addEventListener('mouseleave',()=> starBox.querySelectorAll('.star').forEach(t=> t.textContent=+t.dataset.v<=rating?'★':'☆'));
+    revForm.addEventListener('submit',e=>{ e.preventDefault(); const name=$('#rName').value.trim(), msg=$('#rMsg').value.trim(); if(!name||rating===0){ alert('Add your name and a rating.'); return; } const arr=getRevs(); arr.push({name, rating, msg, date:Date.now()}); setRevs(arr); revForm.reset(); rating=0; starBox.querySelectorAll('.star').forEach(t=> t.textContent='☆'); revNote.classList.remove('hidden'); setTimeout(()=> revNote.classList.add('hidden'), 2500); renderRevs(); });
+    renderRevs();
+
+    // Pre-order / Subscription (LocalStorage)
+    const LS_PRE='yp_preorders_v1', LS_PRECOUNT='yp_precount', LS_SUB='yp_subs_v1';
+    const poForm=$('#poForm'), poBtn=$('#poBtn'), poNote=$('#poNote'), preEl=$('#preCount');
+    function getPre(){ try{return JSON.parse(localStorage.getItem(LS_PRE))||[]}catch{return[]} }
+    function setPreList(a){ localStorage.setItem(LS_PRE, JSON.stringify(a)); }
+    function getPreCount(){ return +localStorage.getItem(LS_PRECOUNT)||500; }
+    function setPreCount(n){ localStorage.setItem(LS_PRECOUNT,n); preEl.textContent=n.toLocaleString(); }
+    setPreCount(getPreCount());
+    poForm.addEventListener('submit', async e=>{ e.preventDefault(); poBtn.disabled=true; poBtn.textContent='Placing...'; await new Promise(r=>setTimeout(r,700)); const order={ name:$('#poName').value.trim(), email:$('#poEmail').value.trim(), plan:$('#poPlan').value, color:$('#poColor').value, qty:+$('#poQty').value||1, ts:Date.now() }; const list=getPre(); list.push(order); setPreList(list); setPreCount(getPreCount()+order.qty); poForm.reset(); poNote.classList.remove('hidden'); setTimeout(()=> poNote.classList.add('hidden'), 2500); poBtn.disabled=false; poBtn.textContent='Place Pre‑Order'; });
+
+    // Subscribers
+    const subBtn=$('#subBtn'), subCount=$('#subCount'); function getSubs(){ try{return JSON.parse(localStorage.getItem(LS_SUB))||[]}catch{return[]} } function setSubs(a){ localStorage.setItem(LS_SUB, JSON.stringify(a)); } function renderSubs(){ subCount.textContent=getSubs().length; } renderSubs();
+    subBtn.addEventListener('click',()=>{ const email=$('#subEmail').value.trim(); if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ alert('Enter a valid email.'); return; } const arr=getSubs(); if(!arr.includes(email)) arr.push(email); setSubs(arr); renderSubs(); $('#subEmail').value=''; alert('Thanks! You are on the list.'); });
+
+    // Showcase click -> viewer
+    $$('.slider-item').forEach(el=> el.addEventListener('click',()=>{ setVariant(el.dataset.v); location.hash='#viewer'; }));
+
+    // Countdown (set future date)
+    const release = new Date(); release.setDate(release.getDate()+12); function pad(n){ return n.toString().padStart(2,'0'); }
+    function tickCD(){ const now=new Date(); const diff=Math.max(0, release-now); const d=Math.floor(diff/86400000); const h=Math.floor(diff%86400000/3600000); const m=Math.floor(diff%3600000/60000); const s=Math.floor(diff%60000/1000); $('#cdD').textContent=pad(d); $('#cdH').textContent=pad(h); $('#cdM').textContent=pad(m); $('#cdS').textContent=pad(s); } tickCD(); setInterval(tickCD,1000);
+
+    // FAQ accordion
+    $$('.faq-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const wrap = btn.parentElement.querySelector('.accordion-content');
+        const open = wrap.style.height && wrap.style.height!=='0px';
+        wrap.style.height = open ? '0px' : wrap.scrollHeight+'px';
+        btn.lastElementChild.textContent = open ? '+' : '–';
+      });
+    });
+
+    // Keyboard rotate in viewer
+    addEventListener('keydown', e=> { if (location.hash!=='#viewer') return; if (e.key==='ArrowLeft') setView(viewIndex-1); if (e.key==='ArrowRight') setView(viewIndex+1); if (e.key==='+'){ zoom=Math.min(160,zoom+4); zoomRange.value=zoom; zoomRange.dispatchEvent(new Event('input')); } if (e.key==='-'){ zoom=Math.max(80,zoom-4); zoomRange.value=zoom; zoomRange.dispatchEvent(new Event('input')); } });
+  </script>
+</body>
+</html>
+```
